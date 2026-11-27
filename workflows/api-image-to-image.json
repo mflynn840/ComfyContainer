@@ -1,0 +1,9 @@
+{
+  "1": {"class_type":"LoadImage","inputs":{"image":"input/example.png","upload":"image"}},
+  "2": {"class_type":"CheckpointLoaderSimple","inputs":{"ckpt_name":"sd_xl_base_1.0.safetensors"}},
+  "3": {"class_type":"CLIPTextEncode","inputs":{"text":"a polished cinematic reinterpretation, detailed, high quality","clip":["2",1]}},
+  "4": {"class_type":"VAEEncode","inputs":{"pixels":["1",0],"vae":["2",2]}},
+  "5": {"class_type":"KSampler","inputs":{"seed":123456789,"steps":25,"cfg":7,"sampler_name":"euler","scheduler":"normal","denoise":0.65,"model":["2",0],"positive":["3",0],"negative":["3",0],"latent_image":["4",0]}},
+  "6": {"class_type":"VAEDecode","inputs":{"samples":["5",0],"vae":["2",2]}},
+  "7": {"class_type":"SaveImage","inputs":{"filename_prefix":"ComfyContainer-img2img","images":["6",0]}}
+}

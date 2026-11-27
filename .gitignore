@@ -1,0 +1,45 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Downloaded model weights and ComfyUI model stores
+models/**
+!models/**/
+!models/**/.gitkeep
+
+# User uploads and generated media
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+# Runtime and application state
+user/
+logs/
+*.log
+*.pid
+*.sock
+
+# Python, editor, and operating-system noise
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary downloads and archives
+*.part
+*.tmp
+*.temp
+*.download
+*.zip
+*.tar
+*.tar.gz
+

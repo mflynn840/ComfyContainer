@@ -1,0 +1,26 @@
+services:
+  comfyui:
+    build:
+      context: .
+      args:
+        COMFYUI_REF: ${COMFYUI_REF:-7c78b5641ab2d6cb7f7766a183a8a43a59de0a8b}
+    image: local/comfyui:latest
+    container_name: comfyui
+    restart: unless-stopped
+    ports:
+      - "${COMFYUI_PORT:-8188}:8188"
+    volumes:
+      - ./models:/opt/ComfyUI/models
+      - ./workflows:/opt/ComfyUI/user/default/workflows
+      - ./input:/opt/ComfyUI/input
+      - ./output:/opt/ComfyUI/output
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    gpus: all
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8188/system_stats"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s

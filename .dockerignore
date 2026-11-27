@@ -1,0 +1,18 @@
+# The image contains ComfyUI and dependencies; runtime data is mounted at launch.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+models/
+input/
+output/
+user/
+logs/
+workflows/
+*.log
+*.part
+*.tmp
+__pycache__/
+.venv/
+

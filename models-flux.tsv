@@ -1,0 +1,2 @@
+# type<TAB>filename<TAB>url<TAB>description
+checkpoints	flux1-schnell.safetensors	https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/main/flux1-schnell.safetensors	FLUX.1 Schnell checkpoint (requires accepting the model license; ~23 GB)
